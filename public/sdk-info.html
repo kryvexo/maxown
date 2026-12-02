@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SDK Server</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#0f172a;--mut:#64748b;--acc:#4f46e5}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:20px;background:#eef1fb;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.7;animation:dr 14s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:420px;height:420px;background:#a5b4fc;top:-100px;left:-80px}
+.bg i:nth-child(2){width:380px;height:380px;background:#f9a8d4;bottom:-80px;right:-60px}
+.bg i:nth-child(3){width:300px;height:300px;background:#67e8f9;top:40%;left:45%}
+@keyframes dr{to{transform:translate(50px,-30px) scale(1.1)}}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes pl{70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.card{width:100%;max-width:520px;padding:32px 28px;background:rgba(255,255,255,.45);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 32px rgba(60,70,150,.14),inset 0 1px 0 rgba(255,255,255,.95);border-radius:24px;animation:pop .7s cubic-bezier(.2,.8,.2,1) backwards}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,#6366f1,#4f46e5);box-shadow:0 10px 24px rgba(79,70,229,.38)}
+h1{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.sub{font-size:13px;color:var(--mut);margin-bottom:22px}
+.st{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;background:rgba(16,185,129,.14);color:#059669}
+.st i{width:8px;height:8px;border-radius:50%;background:#10b981;animation:pl 1.8s infinite}
+.st.bad{background:rgba(245,158,11,.16);color:#b45309}.st.bad i{background:#f59e0b;animation:none}
+label{display:block;font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.8px;text-transform:uppercase;margin:16px 0 7px}
+.url{font:500 13px 'JetBrains Mono',monospace;padding:12px 14px;border-radius:12px;background:rgba(15,23,42,.88);color:#e2e8f0;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.8);vertical-align:top}
+tr:last-child td{border:0}
+td:first-child{width:128px}
+code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(79,70,229,.1);color:var(--acc);padding:2px 7px;border-radius:7px}
+.m{display:inline-block;font:700 11px 'JetBrains Mono',monospace;padding:4px 9px;border-radius:8px;margin-right:6px;background:rgba(16,185,129,.15);color:#059669}
+.m.g{background:rgba(14,165,233,.15);color:#0284c7}
+.note{font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:16px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:11px;font-weight:600;letter-spacing:1.4px;color:var(--mut)}
+.foot b{color:var(--ink)}.foot a{color:var(--acc);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="card">
+  <div class="top"><div class="mark" id="mk">S</div><div><h1 id="nm">SDK Server</h1></div><div class="st" id="st"><i></i><span id="stt">Checking</span></div></div>
+  <div class="sub">License validation endpoint for client applications.</div>
+  <label>Endpoint</label><div class="url" id="u"></div>
+  <label>Methods</label><div><span class="m">POST</span><span class="m g">GET</span></div>
+  <label>Parameters</label>
+  <table>
+    <tr><td><code>user_key</code></td><td>License key</td></tr>
+    <tr><td><code>package_name</code></td><td>Application package name</td></tr>
+    <tr><td><code>app_name</code></td><td>Application name</td></tr>
+    <tr><td><code>device_id</code></td><td>Unique device identifier</td></tr>
+  </table>
+  <div class="note">Send the parameters as JSON, form fields or a query string. The response is JSON with a <code>status</code> field set to <code>success</code> or <code>error</code>.</div>
+  <div class="foot"><span>POWERED BY <b id="cr">MAX</b> &middot; TELEGRAM <a id="tg" href="https://t.me/kryvexo" target="_blank" rel="noopener">@kryvexo</a></span></div>
+</div>
+<script>
+document.getElementById('u').textContent=location.origin+location.pathname;
+const seg=location.pathname.split('/').filter(Boolean);
+fetch('/api/sdk/status'+(seg[1]?'?tenant='+encodeURIComponent(seg[1]):'')).then(r=>r.json()).then(d=>{
+  const s=document.getElementById('st');
+  document.getElementById('stt').textContent=d.online?'Online':'Maintenance';
+  if(d.name){document.getElementById('nm').textContent=d.name;document.getElementById('mk').textContent=d.name.trim()[0].toUpperCase();document.title=d.name}
+  if(d.credit)document.getElementById('cr').textContent=d.credit;
+  if(d.telegram){const t=document.getElementById('tg');t.textContent=d.telegram;t.href='https://t.me/'+d.telegram.replace('@','')}
+  if(!d.online)s.classList.add('bad');
+}).catch(()=>{document.getElementById('stt').textContent='Unknown'});
+</script>
+</body>
+</html>
