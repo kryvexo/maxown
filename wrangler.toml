@@ -1,4 +1,4 @@
-name = "max-own"
+name = "maxown"
 main = "src/worker.js"
 compatibility_date = "2025-01-01"
 
@@ -9,4 +9,4 @@ run_worker_first = true
 
 [[kv_namespaces]]
 binding = "DB"
-id = "PASTE_KV_NAMESPACE_ID"
+id = "a9877e5748ca4161bd05053da7e57665"
